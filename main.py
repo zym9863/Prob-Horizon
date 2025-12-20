@@ -16,6 +16,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
 
 from src.components.clt_simulator_ui import render_clt_simulator
 from src.components.distribution_explorer_ui import render_distribution_explorer
+from src.components.law_of_large_numbers_ui import render_law_of_large_numbers
 
 
 def main():
@@ -72,7 +73,8 @@ def main():
             options=[
                 "🏠 首页",
                 "🎯 中心极限定理模拟器",
-                "🔍 概率分布探索器"
+                "🔍 概率分布探索器",
+                "📈 大数定律演示"
             ],
             index=0
         )
@@ -101,6 +103,8 @@ def main():
         render_clt_simulator()
     elif page == "🔍 概率分布探索器":
         render_distribution_explorer()
+    elif page == "📈 大数定律演示":
+        render_law_of_large_numbers()
 
 
 def render_home_page():
@@ -109,7 +113,7 @@ def render_home_page():
     st.markdown("## 🌟 欢迎使用概率视界")
 
     # 功能介绍
-    col1, col2 = st.columns(2)
+    col1, col2, col3 = st.columns(3)
 
     with col1:
         st.markdown("""
@@ -141,10 +145,25 @@ def render_home_page():
         </div>
         """, unsafe_allow_html=True)
 
+    with col3:
+        st.markdown("""
+        <div class="feature-card">
+            <h3>📈 大数定律演示</h3>
+            <p>直观展示大数定律的收敛过程：</p>
+            <ul>
+                <li>抛硬币、掷骰子等经典实验</li>
+                <li>正态分布随机抽样</li>
+                <li>累积均值随实验次数的收敛</li>
+                <li>理论期望与实际结果对比</li>
+                <li>误差分析</li>
+            </ul>
+        </div>
+        """, unsafe_allow_html=True)
+
     # 快速开始
     st.markdown("## 🚀 快速开始")
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4 = st.columns(4)
 
     with col1:
         if st.button("🎯 开始模拟中心极限定理", type="primary", use_container_width=True):
@@ -157,6 +176,11 @@ def render_home_page():
             st.rerun()
 
     with col3:
+        if st.button("📈 演示大数定律", type="primary", use_container_width=True):
+            st.session_state.page = "📈 大数定律演示"
+            st.rerun()
+
+    with col4:
         if st.button("📚 查看使用说明", use_container_width=True):
             show_instructions()
 
